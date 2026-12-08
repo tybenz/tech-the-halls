@@ -36,3 +36,10 @@ npm run preview
 Tests cover deductions, round-up eligibility, undo arithmetic, the handoff scenario, and independent exhaustive suggestion enumeration for every 100-credit balance through 4,200.
 
 The logo is supplied by the game host; forest green (#194e3b), cranberry (#b83139), and warm white (#f7f0e3) come from the SVG, with a gold accent. Numbers use bundled Share Tech Mono; other text uses the device’s system sans-serif font. The calculator itself does not need a backend or external APIs.
+
+## GitHub Pages
+
+The app is configured for https://tybenz.github.io/tech-the-halls/.
+Enable **Settings → Pages → Source → GitHub Actions** in the repository.
+The Deploy Pages workflow tests, builds, and deploys `dist` on pushes to `main`, and supports manual runs from the Actions tab.
+Logo, favicon, scripts, and bundled fonts use the repository base path. Browser-local balances remain separate from localhost.

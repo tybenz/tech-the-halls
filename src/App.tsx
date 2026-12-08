@@ -72,7 +72,7 @@ function App() {
       {saveFailed && <p className="storage-warning" role="alert">Unable to save. Keep this tab open.</p>}
       {!player ? (
         <main className="dashboard">
-          <img className="logo" src="/tech-the-halls.svg" alt="Tech the Halls" />
+          <img className="logo" src={`${import.meta.env.BASE_URL}tech-the-halls.svg`} alt="Tech the Halls" />
           <h1>Players</h1>
           <div className="player-list">
             {players.map((p, i) => (
