@@ -20,24 +20,44 @@ export function redeem(player: Player, tier: Tier): Player {
   return player
 }
 export type Combination = { counts: number[]; bonus: number }
-// Unordered combinations; stop at five because the UI only shows at most four.
+const giftCount = (counts: number[]) => counts.reduce((sum, count) => sum + count, 0)
+// Prefer more expensive tiers when average cost is tied.
+function compareTiers(a: number[], b: number[]) {
+  for (let i = 0; i < tiers.length; i++) {
+    if (a[i] !== b[i]) return b[i] - a[i]
+  }
+  return 0
+}
 export function suggestions(credits: number): Combination[] {
-  if (!Number.isInteger(credits) || credits <= 0 || credits % 100 !== 0) return []
-  const found: Combination[] = []
-  function visit(index: number, remaining: number, counts: number[]) {
-    if (found.length > 4) return
-    if (index === 4) {
-      const d = Math.ceil(remaining / 300)
-      found.push({ counts: [...counts, d], bonus: d * 300 - remaining })
-      return
+  if (!Number.isInteger(credits) || credits <= 0 || credits > 99900 || credits % 100 !== 0) return []
+  // Keep the four fewest-gift combinations at each exact credit total.
+  // Processing tiers in order prevents permutations from counting as new options.
+  const units = credits / 100
+  const exact: number[][][] = Array.from({ length: units + 1 }, () => [])
+  exact[0] = [[0, 0, 0, 0, 0]]
+  tiers.forEach((tier, index) => {
+    const cost = tier.cost / 100
+    for (let total = cost; total <= units; total++) {
+      const added = exact[total - cost].map(counts =>
+        counts.map((count, i) => count + (i === index ? 1 : 0)))
+      exact[total] = [...exact[total], ...added]
+        .sort((a, b) => giftCount(a) - giftCount(b) || compareTiers(a, b))
+        .slice(0, 4)
     }
-    for (let n = Math.floor(remaining / tiers[index].cost); n >= 0; n--) {
-      visit(index + 1, remaining - n * tiers[index].cost, [...counts, n])
-      if (found.length > 4) return
+  })
+  const candidates: Combination[] = exact[units].map(counts => ({ counts, bonus: 0 }))
+  // Reserve 200 or 100 credits for the final D; the earlier gifts must be fully affordable.
+  for (const bonus of [100, 200]) {
+    const prefix = units - (300 - bonus) / 100
+    if (prefix < 0) continue
+    for (const counts of exact[prefix]) {
+      candidates.push({ counts: counts.map((n, i) => n + (i === 4 ? 1 : 0)), bonus })
     }
   }
-  visit(0, credits, [])
-  return found.length <= 4 ? found : []
+  return candidates.sort((a, b) =>
+    (credits + b.bonus) * giftCount(a.counts) - (credits + a.bonus) * giftCount(b.counts)
+    || compareTiers(a.counts, b.counts)
+  ).slice(0, 4)
 }
 const STORAGE_KEY = 'tech-the-halls.v1'
 export function loadPlayers(): Player[] {

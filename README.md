@@ -21,7 +21,7 @@ Balances and histories save in this browser's local storage. They do not sync be
 
 ## Spending suggestions
 
-Small suggestions appear only when there are one to four unordered combinations that spend the entire remaining balance. If there are more, none are shown. A final balance of 100 or 200 can buy one D gift, consuming the balance. Zero cannot round up. This rule is included in both suggestions and deductions. For example, 800 can finish with B, C + D, or 3 D (the final D rounds up).
+After a player’s first redemption, show up to four unordered combinations that spend the entire remaining balance, ranked by average tier credit cost per gift (highest first). Ties prefer higher tiers. Undoing all redemptions hides suggestions again. A final balance of 100 or 200 can buy one D gift, consuming the balance. Zero cannot round up. This rule is included in both suggestions and deductions. For example, 800 can finish with B, C + D, or 3 D (the final D rounds up).
 
 The app tracks tier credits, without gift stock, draft rounds, or redemption order enforcement. Starting balances must be multiples of 100, between 0 and 99,900. All players start at zero for setup.
 

@@ -18,7 +18,7 @@ function App() {
   const input = useRef<HTMLInputElement>(null)
   const player = selected === null ? null : players[selected]
   const remaining = player ? balance(player) : 0
-  const ways = player ? suggestions(remaining) : []
+  const ways = player && player.history.length > 0 ? suggestions(remaining) : []
 
   useEffect(() => { setSaveFailed(!savePlayers(players)) }, [players])
   useEffect(() => {
